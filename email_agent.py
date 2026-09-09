@@ -87,10 +87,9 @@ def get_recent_emails(service, max_results=10):
 
 def analyze_email(email):
     llm = ChatGroq(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",   # changed from llama-3.1-8b-instant
         api_key=os.getenv("GROQ_API_KEY"),
     )
-
     prompt = f"""You are an email analyzer for a job seeker named Akash.
 
 Analyze this email and respond in exactly this format:
